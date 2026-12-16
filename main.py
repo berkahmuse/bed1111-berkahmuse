@@ -23,6 +23,9 @@ def main() -> int:
         raise ValueError("entry must be exactly one line")
     if not line.strip():
         raise ValueError("entry must not be only whitespace")
+    if LINE != line:
+        raise ValueError("entry must not have leading/trailing whitespace")
+    line.encode("utf-8")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
